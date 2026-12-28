@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
 :root {
+  /* Base */
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #fafafa;
+  --surface-muted: #f5f5f5;
+
+  /* Text (Black scale) */
+  --foreground: #0a0a0a;
+  --foreground-secondary: #525252;
+  --foreground-muted: #a3a3a3;
+
+  /* Accent (Orange detailing & highlights) */
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-soft: #fff7ed;
+  --accent-border: #fed7aa;
+
+  /* Borders */
+  --border: #e5e5e5;
+  --border-subtle: #f0f0f0;
+
+  /* Minimal semantic colors */
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+      Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-border);
+    color: var(--foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth staggered hero slide animations */
+@keyframes heroSlideInNext {
+  0% {
+    transform: translateX(8%) scale(1.06);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroSlideInPrev {
+  0% {
+    transform: translateX(-8%) scale(1.06);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroSlideOutNext {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-6%) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes heroSlideOutPrev {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(6%) scale(0.98);
+    opacity: 0;
+  }
+}
+
+.hero-slide-in-next {
+  animation: heroSlideInNext 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-slide-in-prev {
+  animation: heroSlideInPrev 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-slide-out-next {
+  animation: heroSlideOutNext 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-slide-out-prev {
+  animation: heroSlideOutPrev 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
